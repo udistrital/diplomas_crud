@@ -1,4 +1,1146 @@
-swagger: "2.0"
-info: {}
+swagger: '2.0'
+info:
+  title: diplomas_crud
+  version: 1.0.0
+  description: Catálogo de rutas registradas. Los cuerpos se documentan como objetos
+    JSON sin detallar campos.
 basePath: /v1
-paths: {}
+consumes:
+- application/json
+produces:
+- application/json
+paths:
+  /documento_digital/:
+    get:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_GetAll
+      summary: GetAll documento_digital
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_Post
+      summary: Post documento_digital
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /documento_digital/{id}:
+    get:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_GetOne
+      summary: GetOne documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_Put
+      summary: Put documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_Delete
+      summary: Delete documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /documento_digital/estado/{id}:
+    post:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_CambiarEstado
+      summary: CambiarEstado documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+  /documento_digital/uuid/{id}:
+    put:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_ActualizarUUID
+      summary: ActualizarUUID documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+  /documento_digital/firma/revertir/{id}:
+    post:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_RevertirFirma
+      summary: RevertirFirma documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+  /documento_digital/firma/{id}:
+    post:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_RegistrarFirma
+      summary: RegistrarFirma documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+  /documento_digital/diploma/{id}:
+    post:
+      tags:
+      - documento_digital
+      operationId: DocumentoDigitalController_CrearDiploma
+      summary: CrearDiploma documento_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+  /diploma_digital/:
+    get:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_GetAll
+      summary: GetAll diploma_digital
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_Post
+      summary: Post diploma_digital
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /diploma_digital/registro/{id}:
+    post:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_EnsureRegistroGrado
+      summary: EnsureRegistroGrado diploma_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /diploma_digital/{id}:
+    get:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_GetOne
+      summary: GetOne diploma_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_Put
+      summary: Put diploma_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - diploma_digital
+      operationId: DiplomaDigitalController_Delete
+      summary: Delete diploma_digital
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /firma_firmante/:
+    get:
+      tags:
+      - firma_firmante
+      operationId: FirmaFirmanteController_GetAll
+      summary: GetAll firma_firmante
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - firma_firmante
+      operationId: FirmaFirmanteController_Post
+      summary: Post firma_firmante
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /firma_firmante/{id}:
+    get:
+      tags:
+      - firma_firmante
+      operationId: FirmaFirmanteController_GetOne
+      summary: GetOne firma_firmante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - firma_firmante
+      operationId: FirmaFirmanteController_Put
+      summary: Put firma_firmante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - firma_firmante
+      operationId: FirmaFirmanteController_Delete
+      summary: Delete firma_firmante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /firma_documento/:
+    get:
+      tags:
+      - firma_documento
+      operationId: FirmaDocumentoController_GetAll
+      summary: GetAll firma_documento
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - firma_documento
+      operationId: FirmaDocumentoController_Post
+      summary: Post firma_documento
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /firma_documento/{id}:
+    get:
+      tags:
+      - firma_documento
+      operationId: FirmaDocumentoController_GetOne
+      summary: GetOne firma_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - firma_documento
+      operationId: FirmaDocumentoController_Put
+      summary: Put firma_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - firma_documento
+      operationId: FirmaDocumentoController_Delete
+      summary: Delete firma_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /parametrizacion_registro_facultad/:
+    get:
+      tags:
+      - parametrizacion_registro_facultad
+      operationId: ParametrizacionRegistroFacultadController_GetAll
+      summary: GetAll parametrizacion_registro_facultad
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - parametrizacion_registro_facultad
+      operationId: ParametrizacionRegistroFacultadController_Post
+      summary: Post parametrizacion_registro_facultad
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /parametrizacion_registro_facultad/{id}:
+    get:
+      tags:
+      - parametrizacion_registro_facultad
+      operationId: ParametrizacionRegistroFacultadController_GetOne
+      summary: GetOne parametrizacion_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - parametrizacion_registro_facultad
+      operationId: ParametrizacionRegistroFacultadController_Put
+      summary: Put parametrizacion_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - parametrizacion_registro_facultad
+      operationId: ParametrizacionRegistroFacultadController_Delete
+      summary: Delete parametrizacion_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /libro_registro/:
+    get:
+      tags:
+      - libro_registro
+      operationId: LibroRegistroController_GetAll
+      summary: GetAll libro_registro
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - libro_registro
+      operationId: LibroRegistroController_Post
+      summary: Post libro_registro
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /libro_registro/{id}:
+    get:
+      tags:
+      - libro_registro
+      operationId: LibroRegistroController_GetOne
+      summary: GetOne libro_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - libro_registro
+      operationId: LibroRegistroController_Put
+      summary: Put libro_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - libro_registro
+      operationId: LibroRegistroController_Delete
+      summary: Delete libro_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /folio_registro/:
+    get:
+      tags:
+      - folio_registro
+      operationId: FolioRegistroController_GetAll
+      summary: GetAll folio_registro
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - folio_registro
+      operationId: FolioRegistroController_Post
+      summary: Post folio_registro
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /folio_registro/{id}:
+    get:
+      tags:
+      - folio_registro
+      operationId: FolioRegistroController_GetOne
+      summary: GetOne folio_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - folio_registro
+      operationId: FolioRegistroController_Put
+      summary: Put folio_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - folio_registro
+      operationId: FolioRegistroController_Delete
+      summary: Delete folio_registro
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /control_registro_facultad/:
+    get:
+      tags:
+      - control_registro_facultad
+      operationId: ControlRegistroFacultadController_GetAll
+      summary: GetAll control_registro_facultad
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - control_registro_facultad
+      operationId: ControlRegistroFacultadController_Post
+      summary: Post control_registro_facultad
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /control_registro_facultad/{id}:
+    get:
+      tags:
+      - control_registro_facultad
+      operationId: ControlRegistroFacultadController_GetOne
+      summary: GetOne control_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - control_registro_facultad
+      operationId: ControlRegistroFacultadController_Put
+      summary: Put control_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - control_registro_facultad
+      operationId: ControlRegistroFacultadController_Delete
+      summary: Delete control_registro_facultad
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /registro_grado/:
+    get:
+      tags:
+      - registro_grado
+      operationId: RegistroGradoController_GetAll
+      summary: GetAll registro_grado
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - registro_grado
+      operationId: RegistroGradoController_Post
+      summary: Post registro_grado
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /registro_grado/{id}:
+    get:
+      tags:
+      - registro_grado
+      operationId: RegistroGradoController_GetOne
+      summary: GetOne registro_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - registro_grado
+      operationId: RegistroGradoController_Put
+      summary: Put registro_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - registro_grado
+      operationId: RegistroGradoController_Delete
+      summary: Delete registro_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /ceremonia_grado/:
+    get:
+      tags:
+      - ceremonia_grado
+      operationId: CeremoniaGradoController_GetAll
+      summary: GetAll ceremonia_grado
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - ceremonia_grado
+      operationId: CeremoniaGradoController_Post
+      summary: Post ceremonia_grado
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /ceremonia_grado/{id}:
+    get:
+      tags:
+      - ceremonia_grado
+      operationId: CeremoniaGradoController_GetOne
+      summary: GetOne ceremonia_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - ceremonia_grado
+      operationId: CeremoniaGradoController_Put
+      summary: Put ceremonia_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - ceremonia_grado
+      operationId: CeremoniaGradoController_Delete
+      summary: Delete ceremonia_grado
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /ceremonia_facultad_programa/:
+    get:
+      tags:
+      - ceremonia_facultad_programa
+      operationId: CeremoniaFacultadProgramaController_GetAll
+      summary: GetAll ceremonia_facultad_programa
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - ceremonia_facultad_programa
+      operationId: CeremoniaFacultadProgramaController_Post
+      summary: Post ceremonia_facultad_programa
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /ceremonia_facultad_programa/{id}:
+    get:
+      tags:
+      - ceremonia_facultad_programa
+      operationId: CeremoniaFacultadProgramaController_GetOne
+      summary: GetOne ceremonia_facultad_programa
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - ceremonia_facultad_programa
+      operationId: CeremoniaFacultadProgramaController_Put
+      summary: Put ceremonia_facultad_programa
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - ceremonia_facultad_programa
+      operationId: CeremoniaFacultadProgramaController_Delete
+      summary: Delete ceremonia_facultad_programa
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /ceremonia_estudiante/:
+    get:
+      tags:
+      - ceremonia_estudiante
+      operationId: CeremoniaEstudianteController_GetAll
+      summary: GetAll ceremonia_estudiante
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - ceremonia_estudiante
+      operationId: CeremoniaEstudianteController_Post
+      summary: Post ceremonia_estudiante
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /ceremonia_estudiante/{id}:
+    get:
+      tags:
+      - ceremonia_estudiante
+      operationId: CeremoniaEstudianteController_GetOne
+      summary: GetOne ceremonia_estudiante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - ceremonia_estudiante
+      operationId: CeremoniaEstudianteController_Put
+      summary: Put ceremonia_estudiante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - ceremonia_estudiante
+      operationId: CeremoniaEstudianteController_Delete
+      summary: Delete ceremonia_estudiante
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+  /historico_estado_documento/:
+    get:
+      tags:
+      - historico_estado_documento
+      operationId: HistoricoEstadoDocumentoController_GetAll
+      summary: GetAll historico_estado_documento
+      parameters:
+      - name: query
+        in: query
+        type: string
+        description: Filtros de consulta.
+      responses:
+        '200':
+          description: Operación exitosa.
+    post:
+      tags:
+      - historico_estado_documento
+      operationId: HistoricoEstadoDocumentoController_Post
+      summary: Post historico_estado_documento
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '201':
+          description: Operación exitosa.
+  /historico_estado_documento/{id}:
+    get:
+      tags:
+      - historico_estado_documento
+      operationId: HistoricoEstadoDocumentoController_GetOne
+      summary: GetOne historico_estado_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.
+    put:
+      tags:
+      - historico_estado_documento
+      operationId: HistoricoEstadoDocumentoController_Put
+      summary: Put historico_estado_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+        description: Objeto JSON correspondiente a la operación del recurso.
+      responses:
+        '200':
+          description: Operación exitosa.
+    delete:
+      tags:
+      - historico_estado_documento
+      operationId: HistoricoEstadoDocumentoController_Delete
+      summary: Delete historico_estado_documento
+      parameters:
+      - name: id
+        in: path
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Operación exitosa.

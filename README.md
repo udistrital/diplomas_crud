@@ -89,10 +89,10 @@ POST   /v1/documento_digital/
 GET    /v1/documento_digital/:id
 PUT    /v1/documento_digital/:id
 DELETE /v1/documento_digital/:id
-POST   /v1/documento_digital/:id/estado
-PUT    /v1/documento_digital/:id/uuid
-POST   /v1/documento_digital/:id/firma
-POST   /v1/documento_digital/:id/diploma
+POST   /v1/documento_digital/estado/:id
+PUT    /v1/documento_digital/uuid/:id
+POST   /v1/documento_digital/firma/:id
+POST   /v1/documento_digital/diploma/:id
 
 GET    /v1/diploma_digital/
 POST   /v1/diploma_digital/
@@ -176,3 +176,7 @@ diplomas_crud is free software: you can redistribute it and/or modify it under t
 diplomas_crud is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License along with diplomas_crud. If not, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+
+Los parámetros de ruta se ubican al final: por ejemplo, `/v1/documento_digital/estado/{id}` y `/v1/documento_digital/firma/revertir/{id}`. Publicar Swagger actualizado en gateway junto con esta migración. Las rutas anteriores con identificador intermedio se sustituyen.
+
+Para regenerar catálogo de rutas Swagger con Python y PyYAML disponibles: `python scripts/generate_swagger.py`. Los cuerpos se describen como objetos JSON; el catálogo no detalla los campos de cada modelo.
